@@ -22,8 +22,8 @@ import (
 	"github.com/omec-project/nssf/factory"
 	"github.com/omec-project/nssf/logger"
 	"github.com/omec-project/nssf/util"
-	"github.com/omec-project/openapi/v2/models"
-	"github.com/omec-project/openapi/v2/utils"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
 )
 
 // NSSAIAvailability DELETE method

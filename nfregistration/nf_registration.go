@@ -15,7 +15,7 @@ import (
 
 	"github.com/omec-project/nssf/consumer"
 	"github.com/omec-project/nssf/logger"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 )
 
 var (

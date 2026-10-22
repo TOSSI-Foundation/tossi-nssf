@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/omec-project/nssf/factory"
-	"github.com/omec-project/openapi/v2"
-	"github.com/omec-project/openapi/v2/models"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 )
 
 func TestCheckSupportedSnssaiInPlmn(t *testing.T) {

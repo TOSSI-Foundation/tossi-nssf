@@ -23,10 +23,10 @@ import (
 	"github.com/omec-project/nssf/nssaiavailability"
 	"github.com/omec-project/nssf/nsselection"
 	"github.com/omec-project/nssf/polling"
-	openapiLogger "github.com/omec-project/openapi/v2/logger"
-	"github.com/omec-project/openapi/v2/models"
-	"github.com/omec-project/util/http2_util"
-	utilLogger "github.com/omec-project/util/logger"
+	openapiLogger "github.com/Shiva-Marshall/Tossi-libs/openapi/logger"
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/Shiva-Marshall/Tossi-libs/util/http2_util"
+	utilLogger "github.com/Shiva-Marshall/Tossi-libs/util/logger"
 	"github.com/urfave/cli/v3"
 )
 
