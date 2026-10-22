@@ -9,7 +9,6 @@ SPDX-License-Identifier: Apache-2.0
 
 # NSSF
 
-Compliance of the 5G Network functions can be found at [5G Compliance](https://docs.sd-core.opennetworking.org/main/overview/3gpp-compliance-5g.html)
 
 ## NSSF flow diagram
 ![NSSF Flow Diagram](/docs/images/README-NSSF.png)
@@ -40,5 +39,4 @@ Check the official guide for installing root CA certificates on Ubuntu:
 
 ## Reach out to us through
 
-1. #sdcore-dev channel in [Aether Project Slack](https://aether5g-project.slack.com)
-2. Raise Github [issues](https://github.com/omec-project/nssf/issues/new)
+Raise a GitHub issue in this repository.
