@@ -17,10 +17,10 @@ package producer
 import (
 	"net/http"
 
-	"github.com/omec-project/nssf/logger"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
 	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/omec-project/nssf/logger"
 )
 
 // HandleNSSAIAvailabilityDelete - Deletes an already existing S-NSSAIs per TA

@@ -15,10 +15,10 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/omec-project/nssf/factory"
-	"github.com/omec-project/nssf/logger"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/omec-project/nssf/factory"
+	"github.com/omec-project/nssf/logger"
 )
 
 // Title in Problem Details for NSSF HTTP APIs

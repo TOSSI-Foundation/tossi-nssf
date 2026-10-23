@@ -16,9 +16,9 @@ import (
 	"math/rand"
 	"net/http"
 
-	"github.com/omec-project/nssf/util"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/omec-project/nssf/util"
 )
 
 func selectNsiInformation(nsiInformationList []models.NsiInformation) models.NsiInformation {

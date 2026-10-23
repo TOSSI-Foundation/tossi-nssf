@@ -15,10 +15,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omec-project/nssf/factory"
-	"github.com/omec-project/nssf/logger"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/nfConfigApi"
+	"github.com/omec-project/nssf/factory"
+	"github.com/omec-project/nssf/logger"
 )
 
 const (

@@ -21,12 +21,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/omec-project/nssf/logger"
-	stats "github.com/omec-project/nssf/metrics"
-	"github.com/omec-project/nssf/util"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
 	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/omec-project/nssf/logger"
+	stats "github.com/omec-project/nssf/metrics"
+	"github.com/omec-project/nssf/util"
 )
 
 func hasExplodedQueryParam(query url.Values, prefix string) bool {

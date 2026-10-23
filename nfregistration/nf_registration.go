@@ -13,9 +13,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 	"github.com/omec-project/nssf/consumer"
 	"github.com/omec-project/nssf/logger"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
 )
 
 var (

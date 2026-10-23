@@ -6,8 +6,8 @@ package consumer
 import (
 	"testing"
 
-	"github.com/omec-project/nssf/context"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/omec-project/nssf/context"
 )
 
 const testNfId = "test-id"

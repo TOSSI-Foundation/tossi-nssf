@@ -21,12 +21,12 @@ package nsselection
 import (
 	"net/http"
 
-	"github.com/gin-gonic/gin"
-	"github.com/omec-project/nssf/logger"
-	"github.com/omec-project/nssf/producer"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi"
 	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
 	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/gin-gonic/gin"
+	"github.com/omec-project/nssf/logger"
+	"github.com/omec-project/nssf/producer"
 )
 
 // Get /network-slice-information
