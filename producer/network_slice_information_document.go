@@ -21,9 +21,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/omec-project/nssf/logger"
 	stats "github.com/omec-project/nssf/metrics"
 	"github.com/omec-project/nssf/util"
@@ -380,7 +380,7 @@ func checkNfServiceConsumer(nfType models.NFType) error {
 
 // NSSelectionGet - Retrieve the Network Slice Selection Information
 func HandleNSSelectionGet(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.Nsselection.Infof("Handle NSSelectionGet")
+	logger.Nsselection.Infow("Slice selection request received")
 
 	query := request.Query
 

@@ -9,14 +9,15 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"io"
 	"net/http"
 	"reflect"
 	"strings"
 	"time"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/nfConfigApi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/nfConfigApi"
 	"github.com/omec-project/nssf/factory"
 	"github.com/omec-project/nssf/logger"
 )
@@ -46,17 +47,17 @@ func StartPollingService(ctx context.Context, webuiUri string, plmnConfigChan ch
 	}
 	interval := initialPollingInterval
 	pollingEndpoint := webuiUri + pollingPath
-	logger.PollConfigLog.Infof("Started polling service on %s every %v", pollingEndpoint, initialPollingInterval)
+	logger.PollConfigLog.Infow("Polling the NMS for configuration", "url", pollingEndpoint, "every", initialPollingInterval)
 	for {
 		select {
 		case <-ctx.Done():
-			logger.PollConfigLog.Infoln("Polling service shutting down")
+			logger.PollConfigLog.Infow("NMS configuration polling stopped")
 			return
 		case <-time.After(interval):
 			newConfig, err := fetchPlmnConfig(&poller, pollingEndpoint)
 			if err != nil {
 				interval = minDuration(interval*time.Duration(pollingBackoffFactor), pollingMaxBackoff)
-				logger.PollConfigLog.Errorf("Polling error. Retrying in %v: %+v", interval, err)
+				logger.PollConfigLog.Errorw("Polling error. Retrying", "interval", tossilog.Text(interval), "error", err)
 				continue
 			}
 			interval = initialPollingInterval
@@ -110,19 +111,36 @@ func (p *nfConfigPoller) fetchPlmnConfig(pollingEndpoint string) ([]nfConfigApi.
 	}
 }
 
+// plmnSnssaiText writes the PLMNs and their slices as "001-01: 1-010203 2; 315-010: 1" for log lines.
+func plmnSnssaiText(list []nfConfigApi.PlmnSnssai) string {
+	parts := make([]string, 0, len(list))
+	for _, ps := range list {
+		slices := make([]string, 0, len(ps.SNssaiList))
+		for _, s := range ps.SNssaiList {
+			if s.Sd == nil || *s.Sd == "" {
+				slices = append(slices, fmt.Sprint(s.Sst))
+			} else {
+				slices = append(slices, fmt.Sprintf("%d-%s", s.Sst, strings.ToLower(*s.Sd)))
+			}
+		}
+		parts = append(parts, ps.PlmnId.Mcc+"-"+ps.PlmnId.Mnc+": "+strings.Join(slices, " "))
+	}
+	return strings.Join(parts, "; ")
+}
+
 func (p *nfConfigPoller) handlePolledPlmnSnssaiConfig(newPlmnSnssaiConfig []nfConfigApi.PlmnSnssai) {
 	if reflect.DeepEqual(p.currentPlmnSnssaiConfig, newPlmnSnssaiConfig) {
-		logger.PollConfigLog.Debugf("PLMN-SNSSAI config did not change %+v", p.currentPlmnSnssaiConfig)
+		logger.PollConfigLog.Debugw("PLMN-SNSSAI config did not change", "current_plmn_snssai_config", tossilog.Lazy(p.currentPlmnSnssaiConfig))
 		return
 	}
 	factory.ConfigLock.Lock()
 	defer factory.ConfigLock.Unlock()
 	p.currentPlmnSnssaiConfig = newPlmnSnssaiConfig
-	logger.PollConfigLog.Infof("PLMN-SNSSAI config changed. New PLMN-SNSSAI config: %+v", p.currentPlmnSnssaiConfig)
+	logger.PollConfigLog.Infow("PLMN and slice configuration changed by the NMS", "plmns", plmnSnssaiText(p.currentPlmnSnssaiConfig))
 	newPlmnConfig, newSupportedNssai := convertPlmnSnssaiList(p.currentPlmnSnssaiConfig)
 
 	if !reflect.DeepEqual(p.currentPlmnConfig, newPlmnConfig) {
-		logger.PollConfigLog.Debugf("PLMN config changed %+v. Updating NF registration", newPlmnConfig)
+		logger.PollConfigLog.Debugw("PLMN config changed. Updating NF registration", "new_plmn_config", tossilog.Lazy(newPlmnConfig))
 		p.currentPlmnConfig = newPlmnConfig
 		p.plmnConfigChan <- p.currentPlmnConfig
 	}

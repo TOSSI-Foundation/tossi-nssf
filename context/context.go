@@ -18,8 +18,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/google/uuid"
 	"github.com/omec-project/nssf/factory"
 	"github.com/omec-project/nssf/logger"
@@ -71,7 +71,7 @@ type NSSFContext struct {
 // Initialize NSSF context with configuration factory
 func InitNssfContext() {
 	if !factory.Configured {
-		logger.ContextLog.Warnf("NSSF is not configured")
+		logger.ContextLog.Warnw("No NSSF configuration")
 		return
 	}
 	nssfConfig := factory.NssfConfig
@@ -93,11 +93,11 @@ func InitNssfContext() {
 		}
 	}
 	if nssfContext.BindingIPv4 != "" {
-		logger.ContextLog.Infoln("parsing ServerIPv4 address from ENV Variable")
+		logger.ContextLog.Infow("Reading the server IPv4 address from the environment")
 	} else {
 		nssfContext.BindingIPv4 = nssfConfig.Configuration.Sbi.BindingIPv4
 		if nssfContext.BindingIPv4 == "" {
-			logger.ContextLog.Warnln("error parsing ServerIPv4 address as string. Using the 0.0.0.0 address as default")
+			logger.ContextLog.Warnw("Server IPv4 address unreadable: using 0.0.0.0")
 			nssfContext.BindingIPv4 = "0.0.0.0"
 		}
 	}
@@ -108,7 +108,7 @@ func InitNssfContext() {
 	if nssfConfig.Configuration.NrfUri != "" {
 		nssfContext.NrfUri = nssfConfig.Configuration.NrfUri
 	} else {
-		logger.InitLog.Warnln("NRF Uri is empty. Using localhost as NRF IPv4 address")
+		logger.InitLog.Warnw("No NRF address configured: using localhost")
 		nssfContext.NrfUri = fmt.Sprintf("%s://%s:%d", nssfContext.UriScheme, "127.0.0.1", port)
 	}
 }

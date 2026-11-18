@@ -18,8 +18,8 @@ import (
 	"net/http"
 	"reflect"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	jsonpatch "github.com/evanphx/json-patch/v5"
 	"github.com/omec-project/nssf/factory"
 	"github.com/omec-project/nssf/logger"

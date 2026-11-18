@@ -18,15 +18,15 @@ import (
 	"net/http"
 	"reflect"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/omec-project/nssf/logger"
 )
 
 // HandleNSSAIAvailabilityUnsubscribe - Deletes an already existing NSSAI availability notification subscription
 func HandleNSSAIAvailabilityUnsubscribe(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.Nssaiavailability.Infof("Handle NSSAIAvailabilityUnsubscribe")
+	logger.Nssaiavailability.Infow("NSSAI availability unsubscribe request received")
 
 	subscriptionID := request.Params["subscriptionId"]
 

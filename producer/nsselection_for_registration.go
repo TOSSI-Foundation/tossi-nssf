@@ -14,8 +14,8 @@ package producer
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/omec-project/nssf/factory"
 	"github.com/omec-project/nssf/logger"
 	"github.com/omec-project/nssf/util"
@@ -31,7 +31,7 @@ func useDefaultSubscribedSnssai(
 		mappingOfSnssai = util.GetMappingOfPlmnFromConfig(*param.HomePlmnId)
 
 		if mappingOfSnssai == nil {
-			logger.Nsselection.Warnf("no S-NSSAI mapping of UE's HPLMN %+v in NSSF configuration", *param.HomePlmnId)
+			logger.Nsselection.Warnw("No slice mapping for the UE's home PLMN in the NSSF configuration", "home_plmn", util.PlmnText(*param.HomePlmnId))
 			return
 		}
 	}
@@ -46,9 +46,7 @@ func useDefaultSubscribedSnssai(
 				targetMapping, found := util.FindMappingWithHomeSnssai(subscribedSnssai.GetSubscribedSnssai(), mappingOfSnssai)
 
 				if !found {
-					logger.Nsselection.Warnf("no mapping of Subscribed S-NSSAI %+v in PLMN %+v in NSSF configuration",
-						subscribedSnssai.GetSubscribedSnssai(),
-						*param.HomePlmnId)
+					logger.Nsselection.Warnw("No mapping for a subscribed slice in the NSSF configuration", "slice", util.SnssaiText(subscribedSnssai.GetSubscribedSnssai()), "home_plmn", util.PlmnText(*param.HomePlmnId))
 					continue
 				} else {
 					mappingOfSubscribedSnssai = targetMapping.GetServingSnssai()
@@ -93,8 +91,7 @@ func useDefaultConfiguredNssai(
 	for _, requestedSnssai := range param.SliceInfoRequestForRegistration.GetRequestedNssai() {
 		// Check whether the Default Configured S-NSSAI is standard, which could be commonly decided by all roaming partners
 		if !util.CheckStandardSnssai(requestedSnssai) {
-			logger.Nsselection.Infof("s-nssai %+v in Requested NSSAI which based on Default Configured NSSAI is not standard",
-				requestedSnssai)
+			logger.Nsselection.Infow("Requested slice taken from the default configured NSSAI is not a standard slice", "slice", util.SnssaiText(requestedSnssai))
 			continue
 		}
 
@@ -121,7 +118,7 @@ func setConfiguredNssai(
 		mappingOfSnssai = util.GetMappingOfPlmnFromConfig(*param.HomePlmnId)
 
 		if mappingOfSnssai == nil {
-			logger.Nsselection.Warnf("no S-NSSAI mapping of UE's HPLMN %+v in NSSF configuration", *param.HomePlmnId)
+			logger.Nsselection.Warnw("No slice mapping for the UE's home PLMN in the NSSF configuration", "home_plmn", util.PlmnText(*param.HomePlmnId))
 			return
 		}
 	}
@@ -132,9 +129,7 @@ func setConfiguredNssai(
 			targetMapping, found := util.FindMappingWithHomeSnssai(subscribedSnssai.GetSubscribedSnssai(), mappingOfSnssai)
 
 			if !found {
-				logger.Nsselection.Warnf("no mapping of Subscribed S-NSSAI %+v in PLMN %+v in NSSF configuration",
-					subscribedSnssai.GetSubscribedSnssai(),
-					*param.HomePlmnId)
+				logger.Nsselection.Warnw("No mapping for a subscribed slice in the NSSF configuration", "slice", util.SnssaiText(subscribedSnssai.GetSubscribedSnssai()), "home_plmn", util.PlmnText(*param.HomePlmnId))
 				continue
 			} else {
 				mappingOfSubscribedSnssai = targetMapping.GetServingSnssai()
@@ -212,9 +207,7 @@ func nsselectionForRegistration(param NsselectionQueryParameter,
 				targetMapping, found := util.FindMappingWithHomeSnssai(subscribedSnssai.GetSubscribedSnssai(), mappingOfSnssai)
 
 				if !found {
-					logger.Nsselection.Warnf("no mapping of Subscribed S-NSSAI %+v in PLMN %+v in NSSF configuration",
-						subscribedSnssai.GetSubscribedSnssai(),
-						*param.HomePlmnId)
+					logger.Nsselection.Warnw("No mapping for a subscribed slice in the NSSF configuration", "slice", util.SnssaiText(subscribedSnssai.GetSubscribedSnssai()), "home_plmn", util.PlmnText(*param.HomePlmnId))
 					continue
 				} else {
 					// Add mappings to Allowed NSSAI list
@@ -244,9 +237,7 @@ func nsselectionForRegistration(param NsselectionQueryParameter,
 				targetMapping, found := util.FindMappingWithHomeSnssai(snssai, mappingOfSnssai)
 
 				if !found {
-					logger.Nsselection.Warnf("No mapping of Subscribed S-NSSAI %+v in PLMN %+v in NSSF configuration",
-						snssai,
-						*param.HomePlmnId)
+					logger.Nsselection.Warnw("No mapping for a subscribed slice in the NSSF configuration", "slice", util.SnssaiText(snssai), "home_plmn", util.PlmnText(*param.HomePlmnId))
 					continue
 				} else {
 					// Add mappings to Allowed NSSAI list
@@ -270,7 +261,7 @@ func nsselectionForRegistration(param NsselectionQueryParameter,
 			status = http.StatusOK
 			return status
 		} else {
-			logger.Nsselection.Warnf("no S-NSSAI mapping of UE's HPLMN %+v in NSSF configuration", *param.HomePlmnId)
+			logger.Nsselection.Warnw("No slice mapping for the UE's home PLMN in the NSSF configuration", "home_plmn", util.PlmnText(*param.HomePlmnId))
 
 			status = http.StatusOK
 			return status

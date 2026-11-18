@@ -19,9 +19,9 @@ package nsselection
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/nssf/logger"
 	"github.com/omec-project/nssf/producer"
@@ -30,14 +30,14 @@ import (
 // Get /network-slice-information
 // Retrieve the Network Slice Selection Information
 func HTTPNSSelectionGet(c *gin.Context) {
-	logger.Nsselection.Infoln("Handle Get /network-slice-information")
+	logger.Nsselection.Infow("Request received", "route", "GET /network-slice-information")
 	req := httpwrapper.NewRequest(c.Request, nil)
 
 	rsp := producer.HandleNSSelectionGet(req)
 
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.HandlerLog.Errorln(err)
+		logger.HandlerLog.Errorw("NS selection get failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

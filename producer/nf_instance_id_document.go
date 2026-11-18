@@ -17,16 +17,16 @@ package producer
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/omec-project/nssf/logger"
 )
 
 // HandleNSSAIAvailabilityDelete - Deletes an already existing S-NSSAIs per TA
 // provided by the NF service consumer (e.g AMF)
 func HandleNSSAIAvailabilityDelete(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.Nssaiavailability.Infof("Handle NSSAIAvailabilityDelete")
+	logger.Nssaiavailability.Infow("NSSAI availability delete request received")
 
 	nfID := request.Params["nfId"]
 
@@ -41,7 +41,7 @@ func HandleNSSAIAvailabilityDelete(request *httpwrapper.Request) *httpwrapper.Re
 // HandleNSSAIAvailabilityPatch - Updates an already existing S-NSSAIs per TA
 // provided by the NF service consumer (e.g AMF)
 func HandleNSSAIAvailabilityPatch(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.Nssaiavailability.Infof("Handle NSSAIAvailabilityPatch")
+	logger.Nssaiavailability.Infow("NSSAI availability update request received")
 
 	nssaiAvailabilityUpdateInfo := request.Body.([]models.PatchItem)
 	nfID := request.Params["nfId"]
@@ -65,7 +65,7 @@ func HandleNSSAIAvailabilityPatch(request *httpwrapper.Request) *httpwrapper.Res
 // HandleNSSAIAvailabilityPut - Updates/replaces the NSSF
 // with the S-NSSAIs the NF service consumer (e.g AMF) supports per TA
 func HandleNSSAIAvailabilityPut(request *httpwrapper.Request) *httpwrapper.Response {
-	logger.Nssaiavailability.Infof("Handle NSSAIAvailabilityPut")
+	logger.Nssaiavailability.Infow("NSSAI availability store request received")
 
 	nssaiAvailabilityInfo := request.Body.(models.NssaiAvailabilityInfo)
 	nfID := request.Params["nfId"]

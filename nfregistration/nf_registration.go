@@ -10,10 +10,12 @@ package nfregistration
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"time"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/omec-project/nssf/consumer"
 	"github.com/omec-project/nssf/logger"
 )
@@ -36,35 +38,35 @@ const (
 func StartNfRegistrationService(ctx context.Context, plmnConfigChan <-chan []models.PlmnId) {
 	var registerCancel context.CancelFunc
 	var registerCtx context.Context
-	logger.NrfRegistrationLog.Infoln("started NF registration to NRF service")
+	logger.NrfRegistrationLog.Infow("NRF registration service started")
 	for {
 		select {
 		case <-ctx.Done():
 			if registerCancel != nil {
 				registerCancel()
 			}
-			logger.NrfRegistrationLog.Infoln("NF registration service shutting down")
+			logger.NrfRegistrationLog.Infow("NRF registration service stopping")
 			return
 		case newPlmnConfig, ok := <-plmnConfigChan:
 			if !ok {
 				if registerCancel != nil {
 					registerCancel()
 				}
-				logger.NrfRegistrationLog.Infoln("PLMN config channel closed. NSSF registration service exiting")
+				logger.NrfRegistrationLog.Infow("PLMN configuration channel closed: NRF registration stopped")
 				return
 			}
 			// Cancel current sync if running
 			if registerCancel != nil {
-				logger.NrfRegistrationLog.Infoln("NF registration context cancelled")
+				logger.NrfRegistrationLog.Infow("NRF registration cancelled")
 				registerCancel()
 			}
 
 			if len(newPlmnConfig) == 0 {
-				logger.NrfRegistrationLog.Debugln("PLMN config is empty. NSSF will deregister")
+				logger.NrfRegistrationLog.Debugw("PLMN config is empty. NSSF will deregister")
 				DeregisterNF()
 				continue
 			}
-			logger.NrfRegistrationLog.Debugln("PLMN config is not empty. NSSF will update registration")
+			logger.NrfRegistrationLog.Debugw("PLMN config is not empty. NSSF will update registration")
 			registerCtx, registerCancel = context.WithCancel(context.Background())
 			// Create new cancellable context for this registration
 			go registerNF(registerCtx, newPlmnConfig)
@@ -80,16 +82,17 @@ var registerNF = func(registerCtx context.Context, newPlmnConfig []models.PlmnId
 	for {
 		select {
 		case <-registerCtx.Done():
-			logger.NrfRegistrationLog.Infoln("no-op. Registration context was cancelled")
+			logger.NrfRegistrationLog.Infow("NRF registration no longer needed: it was cancelled")
 			return
 		case <-time.After(interval):
 			nfProfile, _, err := consumer.SendRegisterNFInstance(newPlmnConfig)
 			if err != nil {
-				logger.NrfRegistrationLog.Errorln("register NSSF instance to NRF failed. Will retry.", err.Error())
+				logger.NrfRegistrationLog.Errorw("Registration with the NRF failed, retrying", "error", err.Error())
 				interval = retryTime
 				continue
 			}
-			logger.NrfRegistrationLog.Infoln("register NSSF instance to NRF with updated profile succeeded")
+			logger.NrfRegistrationLog.Infow("Registered with the NRF", "heartbeat_s", nfProfile.GetHeartBeatTimer())
+			tossilog.LogReady(logger.AppLog, "NSSF", "heartbeat_s", nfProfile.GetHeartBeatTimer())
 			startKeepAliveTimer(nfProfile.GetHeartBeatTimer(), newPlmnConfig)
 			return
 		}
@@ -103,7 +106,7 @@ func heartbeatNF(plmnConfig []models.PlmnId) {
 	keepAliveTimerMutex.Lock()
 	if keepAliveTimer == nil {
 		keepAliveTimerMutex.Unlock()
-		logger.NrfRegistrationLog.Infoln("heartbeat timer has been stopped, heartbeat will not be sent to NRF")
+		logger.NrfRegistrationLog.Infow("NRF heartbeat stopped")
 		return
 	}
 	keepAliveTimerMutex.Unlock()
@@ -115,29 +118,30 @@ func heartbeatNF(plmnConfig []models.PlmnId) {
 			Value: models.NFSTATUS_REGISTERED,
 		},
 	}
+	patchItem = append(patchItem, loadPatch()...)
 	nfProfile, problemDetails, err := consumer.SendUpdateNFInstance(patchItem)
 
 	if shouldRegister(problemDetails, err) {
-		logger.NrfRegistrationLog.Debugln("NF heartbeat failed. Trying to register again")
+		logger.NrfRegistrationLog.Debugw("NF heartbeat failed. Trying to register again")
 		nfProfile, _, err = consumer.SendRegisterNFInstance(plmnConfig)
 		if err != nil {
-			logger.NrfRegistrationLog.Errorln("register NSSF instance error:", err.Error())
+			logger.NrfRegistrationLog.Errorw("Registration with the NRF failed", "error", err.Error())
 		} else {
-			logger.NrfRegistrationLog.Infoln("register NSSF instance to NRF with updated profile succeeded")
+			logger.NrfRegistrationLog.Infow("Registered with the NRF", "heartbeat_s", nfProfile.GetHeartBeatTimer())
 		}
 	} else {
-		logger.NrfRegistrationLog.Debugln("NSSF update NF instance (heartbeat) succeeded")
+		logger.NrfRegistrationLog.Debugw("NSSF update NF instance (heartbeat) succeeded")
 	}
 	startKeepAliveTimer(nfProfile.GetHeartBeatTimer(), plmnConfig)
 }
 
 func shouldRegister(problemDetails *models.ProblemDetails, err error) bool {
 	if problemDetails != nil {
-		logger.NrfRegistrationLog.Warnln("NSSF update NF instance (heartbeat) problem details:", problemDetails)
+		logger.NrfRegistrationLog.Warnw("The NRF refused a heartbeat", "problem", fmt.Sprintf("%+v", problemDetails))
 		return true
 	}
 	if err != nil {
-		logger.NrfRegistrationLog.Warnln("NSSF update NF instance (heartbeat) error:", err.Error())
+		logger.NrfRegistrationLog.Warnw("Heartbeat to the NRF failed", "error", err.Error())
 		return true
 	}
 	return false
@@ -149,10 +153,10 @@ var DeregisterNF = func() {
 	keepAliveTimerMutex.Unlock()
 	err := consumer.SendDeregisterNFInstance()
 	if err != nil {
-		logger.NrfRegistrationLog.Warnln("deregister instance from NRF error:", err.Error())
+		logger.NrfRegistrationLog.Warnw("Deregistration from the NRF failed", "error", err.Error())
 		return
 	}
-	logger.NrfRegistrationLog.Infoln("deregister instance from NRF successful")
+	logger.NrfRegistrationLog.Infow("Deregistered from the NRF")
 }
 
 func startKeepAliveTimer(profileHeartbeatTimer int32, plmnConfig []models.PlmnId) {
@@ -166,13 +170,13 @@ func startKeepAliveTimer(profileHeartbeatTimer int32, plmnConfig []models.PlmnId
 	heartbeatFunction := func() { heartbeatNF(plmnConfig) }
 	// AfterFunc starts a timer and waits for keepAliveTimer to elapse and then calls heartbeatNF function
 	keepAliveTimer = afterFunc(time.Duration(heartbeatTimer)*time.Second, heartbeatFunction)
-	logger.NrfRegistrationLog.Debugf("started heartbeat timer: %d sec", heartbeatTimer)
+	logger.NrfRegistrationLog.Debugw("Started heartbeat timer sec", "heartbeat_timer", heartbeatTimer)
 }
 
 func stopKeepAliveTimer() {
 	if keepAliveTimer != nil {
 		keepAliveTimer.Stop()
 		keepAliveTimer = nil
-		logger.NrfRegistrationLog.Debugln("stopped heartbeat timer")
+		logger.NrfRegistrationLog.Debugw("Stopped heartbeat timer")
 	}
 }

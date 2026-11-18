@@ -16,8 +16,8 @@ import (
 	"math/rand"
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/omec-project/nssf/util"
 )
 

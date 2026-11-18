@@ -19,9 +19,9 @@ package nssaiavailability
 import (
 	"net/http"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/utils"
-	"github.com/Shiva-Marshall/Tossi-libs/util/httpwrapper"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
+	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
 	"github.com/omec-project/nssf/logger"
 	"github.com/omec-project/nssf/producer"
@@ -38,7 +38,7 @@ func HTTPNSSAIAvailabilitySubModifyPatch(c *gin.Context) {
 // Delete /nssai-availability/subscriptions/:subscriptionId
 // Deletes an already existing NSSAI availability notification subscription
 func HTTPNSSAIAvailabilityUnsubscribe(c *gin.Context) {
-	logger.Nssaiavailability.Infoln("Handle Delete /nssai-availability/subscriptions/:subscriptionId")
+	logger.Nssaiavailability.Infow("Request received", "route", "DELETE /nssai-availability/subscriptions/:subscriptionId")
 
 	req := httpwrapper.NewRequest(c.Request, nil)
 	req.Params["subscriptionId"] = c.Params.ByName("subscriptionId")
@@ -47,7 +47,7 @@ func HTTPNSSAIAvailabilityUnsubscribe(c *gin.Context) {
 
 	responseBody, err := openapi.SetBody(rsp.Body, "application/json")
 	if err != nil {
-		logger.HandlerLog.Errorln(err)
+		logger.HandlerLog.Errorw("NSSAI availability unsubscribe failed", "error", err)
 		problemDetails := utils.ProblemDetailsSystemFailure(err.Error())
 		c.JSON(http.StatusInternalServerError, problemDetails)
 	} else {

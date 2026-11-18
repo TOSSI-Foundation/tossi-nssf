@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"os"
 
+	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
 	"github.com/omec-project/nssf/logger"
 	"github.com/omec-project/nssf/service"
 	"github.com/urfave/cli/v3"
@@ -29,23 +30,24 @@ var NSSF = &service.NSSF{}
 func main() {
 	app := &cli.Command{}
 	app.Name = "nssf"
-	logger.AppLog.Infoln(app.Name)
+	tossilog.LogStart(logger.AppLog, "NSSF")
 	app.Usage = "Network Slice Selection Function"
 	app.UsageText = "nssf -cfg <nssf_config_file.conf>"
 	app.Action = action
 	app.Flags = NSSF.GetCliCmd()
 
 	if err := app.Run(context.Background(), os.Args); err != nil {
-		logger.AppLog.Fatalf("NSSF run error: %v", err)
+		logger.AppLog.Fatalw("NSSF run failed", "error", err)
 	}
 }
 
 func action(ctx context.Context, c *cli.Command) error {
 	if err := NSSF.Initialize(c); err != nil {
-		logger.CfgLog.Errorf("%+v", err)
+		logger.CfgLog.Errorw("Action failed", "error", err)
 		return fmt.Errorf("failed to initialize")
 	}
 
+	tossilog.StartStatus(logger.AppLog, "NSSF", nil)
 	NSSF.Start()
 
 	return nil

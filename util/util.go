@@ -15,8 +15,8 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/Shiva-Marshall/Tossi-libs/openapi"
-	"github.com/Shiva-Marshall/Tossi-libs/openapi/models"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
+	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/omec-project/nssf/factory"
 	"github.com/omec-project/nssf/logger"
 )
@@ -37,7 +37,7 @@ func CheckSupportedHplmn(homePlmnId models.PlmnId) bool {
 			return true
 		}
 	}
-	logger.Util.Warnf("no Home PLMN %+v in NSSF configuration", homePlmnId)
+	logger.Util.Warnw("Home PLMN not in the NSSF configuration", "home_plmn", PlmnText(homePlmnId))
 	return false
 }
 
@@ -50,11 +50,7 @@ func CheckSupportedTa(tai models.Tai) bool {
 			return true
 		}
 	}
-	e, err := json.Marshal(tai)
-	if err != nil {
-		logger.Util.Errorf("marshal error in CheckSupportedTa: %+v", err)
-	}
-	logger.Util.Warnf("no TA %s in NSSF configuration", e)
+	logger.Util.Warnw("Tracking area not in the NSSF configuration", "tai", TaiText(tai))
 	return false
 }
 
@@ -68,7 +64,7 @@ func CheckSupportedSnssaiInPlmn(snssai models.Snssai, plmnId models.PlmnId) bool
 
 	supportedSnssaiList, found := factory.NssfConfig.Configuration.SupportedNssaiInPlmnList[plmnId]
 	if !found {
-		logger.Util.Warnf("no supported S-NSSAI list of PLMNID %+v in NSSF configuration", plmnId)
+		logger.Util.Warnw("No supported slice list for this PLMN in the NSSF configuration", "plmn", PlmnText(plmnId))
 		return false
 	}
 	_, found = supportedSnssaiList[factory.SnssaiToKey(snssai)]
@@ -82,7 +78,7 @@ func CheckSupportedNssaiInPlmn(nssai []models.Snssai, plmnId models.PlmnId) bool
 
 	supportedSnssaiList, found := factory.NssfConfig.Configuration.SupportedNssaiInPlmnList[plmnId]
 	if !found {
-		logger.Util.Warnf("no supported S-NSSAI list of PLMNID %+v in NSSF configuration", plmnId)
+		logger.Util.Warnw("No supported slice list for this PLMN in the NSSF configuration", "plmn", PlmnText(plmnId))
 		return false
 	}
 
@@ -154,7 +150,7 @@ func CheckSupportedSnssaiInAmfTa(snssai models.Snssai, nfId string, tai models.T
 		}
 	}
 
-	logger.Util.Warnf("no AMF %s in NSSF configuration", nfId)
+	logger.Util.Warnw("AMF not in the NSSF configuration", "amf", nfId)
 	return false
 }
 
@@ -226,11 +222,7 @@ func GetAccessTypeFromConfig(tai models.Tai) models.AccessType {
 			return *taConfig.AccessType
 		}
 	}
-	e, err := json.Marshal(tai)
-	if err != nil {
-		logger.Util.Errorf("marshal error in GetAccessTypeFromConfig: %+v", err)
-	}
-	logger.Util.Warnf("no TA %s in NSSF configuration", e)
+	logger.Util.Warnw("Tracking area not in the NSSF configuration", "tai", TaiText(tai))
 	return models.ACCESSTYPE__3_GPP_ACCESS
 }
 
@@ -251,11 +243,7 @@ func getRestrictedSnssaiListFromConfigLocked(tai models.Tai) []models.Restricted
 			}
 		}
 	}
-	e, err := json.Marshal(tai)
-	if err != nil {
-		logger.Util.Errorf("marshal error in GetRestrictedSnssaiListFromConfig: %+v", err)
-	}
-	logger.Util.Warnf("no TA %s in NSSF configuration", e)
+	logger.Util.Warnw("Tracking area not in the NSSF configuration", "tai", TaiText(tai))
 	return nil
 }
 
@@ -365,7 +353,7 @@ func AddAllowedSnssai(allowedSnssai models.AllowedSnssai, accessType models.Acce
 		if authorizedNetworkSliceInfo.AllowedNssaiList[i].AccessType == accessType {
 			hitAllowedNssai = true
 			if len(authorizedNetworkSliceInfo.AllowedNssaiList[i].AllowedSnssaiList) == allowedNssaiNum {
-				logger.Util.Infoln("unable to add a new Allowed S-NSSAI since already eight S-NSSAIs in Allowed NSSAI")
+				logger.Util.Infow("Allowed NSSAI already has eight slices: no more can be added")
 			} else {
 				authorizedNetworkSliceInfo.AllowedNssaiList[i].AllowedSnssaiList = append(authorizedNetworkSliceInfo.AllowedNssaiList[i].AllowedSnssaiList, allowedSnssai)
 			}
@@ -460,6 +448,6 @@ func AddAmfInformation(tai models.Tai, authorizedNetworkSliceInfo *models.Author
 	}
 
 	if !hitAmf {
-		logger.Util.Warnln("no candidate AMF or AMF Set can serve the UE")
+		logger.Util.Warnw("No AMF or AMF set can serve this UE")
 	}
 }

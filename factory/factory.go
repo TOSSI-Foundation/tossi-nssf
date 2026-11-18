@@ -46,7 +46,7 @@ func InitConfigFactory(f string) error {
 
 	if NssfConfig.Configuration.WebuiUri == "" {
 		NssfConfig.Configuration.WebuiUri = defaultWebuiUri
-		logger.CfgLog.Infof("webuiUri not set in configuration file. Using %v", NssfConfig.Configuration.WebuiUri)
+		logger.CfgLog.Infow("NMS address not set in the configuration file: using the default", "nms", NssfConfig.Configuration.WebuiUri)
 		return nil
 	}
 	err = validateWebuiUri(NssfConfig.Configuration.WebuiUri)
@@ -61,7 +61,7 @@ func CheckConfigVersion() error {
 			currentVersion, NSSF_EXPECTED_CONFIG_VERSION)
 	}
 
-	logger.CfgLog.Infof("config version [%s]", currentVersion)
+	logger.CfgLog.Infow("Configuration file version", "version", currentVersion)
 
 	return nil
 }
@@ -72,10 +72,10 @@ func validateWebuiUri(uri string) error {
 		return err
 	}
 	if parsedUrl.Scheme != "http" && parsedUrl.Scheme != "https" {
-		return fmt.Errorf("unsupported scheme for webuiUri: %s", parsedUrl.Scheme)
+		return fmt.Errorf("unsupported scheme for the NMS address (webuiUri): %s", parsedUrl.Scheme)
 	}
 	if parsedUrl.Hostname() == "" {
-		return fmt.Errorf("missing host in webuiUri")
+		return fmt.Errorf("the NMS address (webuiUri) has no host")
 	}
 	return nil
 }
