@@ -18,7 +18,7 @@ import (
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
-	"github.com/omec-project/nssf/util"
+	"github.com/TOSSI-Foundation/tossi-nssf/util"
 )
 
 func selectNsiInformation(nsiInformationList []models.NsiInformation) models.NsiInformation {

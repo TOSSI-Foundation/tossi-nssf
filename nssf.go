@@ -20,8 +20,8 @@ import (
 	"os"
 
 	tossilog "github.com/TOSSI-Foundation/Tossi-libs/util/logger"
-	"github.com/omec-project/nssf/logger"
-	"github.com/omec-project/nssf/service"
+	"github.com/TOSSI-Foundation/tossi-nssf/logger"
+	"github.com/TOSSI-Foundation/tossi-nssf/service"
 	"github.com/urfave/cli/v3"
 )
 
