@@ -10,7 +10,7 @@
 package test
 
 import (
-	"github.com/omec-project/nssf/producer"
+	"github.com/TOSSI-Foundation/tossi-nssf/producer"
 )
 
 var (

@@ -24,7 +24,7 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/nfConfigApi"
-	"github.com/omec-project/nssf/factory"
+	"github.com/TOSSI-Foundation/tossi-nssf/factory"
 )
 
 const contentTypeJSON = "application/json"

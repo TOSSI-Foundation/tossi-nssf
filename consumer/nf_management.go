@@ -15,8 +15,8 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/Nnrf_NFManagement"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
-	nssfContext "github.com/omec-project/nssf/context"
-	"github.com/omec-project/nssf/logger"
+	nssfContext "github.com/TOSSI-Foundation/tossi-nssf/context"
+	"github.com/TOSSI-Foundation/tossi-nssf/logger"
 )
 
 const errServerNoResponse = "no response from server"

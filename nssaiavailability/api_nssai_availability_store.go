@@ -17,7 +17,7 @@ package nssaiavailability
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/nssf/logger"
+	"github.com/TOSSI-Foundation/tossi-nssf/logger"
 )
 
 // Options /nssai-availability
