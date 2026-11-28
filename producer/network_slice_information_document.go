@@ -24,9 +24,9 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
-	"github.com/omec-project/nssf/logger"
-	stats "github.com/omec-project/nssf/metrics"
-	"github.com/omec-project/nssf/util"
+	"github.com/TOSSI-Foundation/tossi-nssf/logger"
+	stats "github.com/TOSSI-Foundation/tossi-nssf/metrics"
+	"github.com/TOSSI-Foundation/tossi-nssf/util"
 )
 
 func hasExplodedQueryParam(query url.Values, prefix string) bool {

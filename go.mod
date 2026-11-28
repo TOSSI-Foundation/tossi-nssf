@@ -1,4 +1,4 @@
-module github.com/omec-project/nssf
+module github.com/TOSSI-Foundation/tossi-nssf
 
 go 1.26.0
 

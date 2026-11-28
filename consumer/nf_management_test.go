@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
-	"github.com/omec-project/nssf/context"
+	"github.com/TOSSI-Foundation/tossi-nssf/context"
 )
 
 const testNfId = "test-id"

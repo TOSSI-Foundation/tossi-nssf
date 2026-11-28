@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
-	"github.com/omec-project/nssf/consumer"
+	"github.com/TOSSI-Foundation/tossi-nssf/consumer"
 )
 
 type fakeCPU struct {

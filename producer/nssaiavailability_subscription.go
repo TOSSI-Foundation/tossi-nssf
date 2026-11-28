@@ -19,9 +19,9 @@ import (
 
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/models"
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
-	"github.com/omec-project/nssf/factory"
-	"github.com/omec-project/nssf/logger"
-	"github.com/omec-project/nssf/util"
+	"github.com/TOSSI-Foundation/tossi-nssf/factory"
+	"github.com/TOSSI-Foundation/tossi-nssf/logger"
+	"github.com/TOSSI-Foundation/tossi-nssf/util"
 )
 
 // Get available subscription ID from configuration

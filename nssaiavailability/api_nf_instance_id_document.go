@@ -25,8 +25,8 @@ import (
 	"github.com/TOSSI-Foundation/Tossi-libs/openapi/utils"
 	"github.com/TOSSI-Foundation/Tossi-libs/util/httpwrapper"
 	"github.com/gin-gonic/gin"
-	"github.com/omec-project/nssf/logger"
-	"github.com/omec-project/nssf/producer"
+	"github.com/TOSSI-Foundation/tossi-nssf/logger"
+	"github.com/TOSSI-Foundation/tossi-nssf/producer"
 )
 
 // Delete /nssai-availability/:nfId
