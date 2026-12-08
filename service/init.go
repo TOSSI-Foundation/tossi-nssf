@@ -96,7 +96,7 @@ func (nssf *NSSF) setLogLevel() {
 func (nssf *NSSF) Start() {
 	logger.InitLog.Infow("Starting the NF services")
 
-	router := utilLogger.NewGinWithZap(logger.GinLog)
+	router := logger.NewGinWithZap(logger.GinLog)
 
 	nssaiavailability.AddService(router)
 	nsselection.AddService(router)
